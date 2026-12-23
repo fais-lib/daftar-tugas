@@ -74,7 +74,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
-<body class="bg-light">
+<body class="bg-light" style="overflow-y: scroll;">
 
     <div class="container py-5">
         <div class="row justify-content-center">
@@ -166,6 +166,25 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                             </div>
                         </div>
 
+                        <!-- BARIS FILTER KATEGORI & PENCARIAN INSTAN -->
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+
+                            <!-- Tombol Filter Kategori -->
+                            <div class="btn-group btn-group-sm" role="group" id="filterKategori">
+                                <button type="button" class="btn btn-primary active" data-filter="Semua">Semua</button>
+                                <button type="button" class="btn btn-outline-primary" data-filter="Kuliah">Kuliah</button>
+                                <button type="button" class="btn btn-outline-primary" data-filter="Pribadi">Pribadi</button>
+                                <button type="button" class="btn btn-outline-primary" data-filter="Lainnya">Lainnya</button>
+                            </div>
+
+                            <!-- Kotak Pencarian Instan -->
+                            <div class="input-group input-group-sm" style="max-width: 260px;">
+                                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="cariTugas" class="form-control" placeholder="Cari nama tugas...">
+                            </div>
+
+                        </div>
+
                         <!-- TABEL DAFTAR TUGAS -->
                         <div class="table-responsive border rounded">
                             <table class="table table-hover mb-0 align-middle">
@@ -204,7 +223,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                                     : $tgl_format;
                                             }
                                             ?>
-                                            <tr class="<?= $is_selesai ? 'table-success' : '' ?>">
+                                            <tr class="baris-tugas <?= $is_selesai ? 'table-success' : '' ?>" data-kategori="<?= htmlspecialchars($item['kategori']) ?>">
                                                 <td><?= $no++ ?></td>
                                                 <td class="<?= $is_selesai ? 'text-decoration-line-through text-muted' : '' ?>">
                                                     <?= htmlspecialchars($item['nama_tugas']) ?>
@@ -232,6 +251,10 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                                 </td>
                                             </tr>
                                         <?php endwhile; ?>
+                                        <tr id="barisKosong" style="display: none;">
+                                            <td colspan="6" class="text-center text-muted py-4">Tidak ada tugas yang sesuai dengan filter atau pencarian.</td>
+                                        </tr>
+
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -245,6 +268,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
         </div>
     </div>
 
+    <script src="script.js"></script>
 </body>
 
 </html>
