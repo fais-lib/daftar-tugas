@@ -98,7 +98,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
 
                             <!-- Sisi Kiri: Ikon, Judul Utama & Tanggal -->
                             <div class="d-flex align-items-center gap-3">
-                                <div class="bg-primary bg-gradient text-white rounded-4 d-flex align-items-center justify-content-center shadow-sm" style="width: 56px; height: 56px;">
+                                <div class="bg-primary bg-gradient text-white rounded-4 d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 56px; height: 56px;">
                                     <i class="bi bi-check2-square fs-2"></i>
                                 </div>
                                 <div>
@@ -108,6 +108,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                     </p>
                                 </div>
                             </div>
+
 
                             <!-- Sisi Kanan: Lencana Ringkasan Tugas -->
                             <div class="d-flex gap-2">
@@ -184,11 +185,12 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                 <button type="button" class="btn btn-outline-primary" data-filter="Lainnya">Lainnya</button>
                             </div>
 
-                            <!-- Kotak Pencarian Instan -->
-                            <div class="input-group input-group-sm" style="max-width: 260px;">
+                            <!-- Kotak Pencarian Instan (Lebar Penuh di HP, Ramping di Laptop) -->
+                            <div class="input-group input-group-sm w-100" style="max-width: 100%;">
                                 <span class="input-group-text bg-white border-secondary-subtle"><i class="bi bi-search text-muted"></i></span>
                                 <input type="text" id="cariTugas" class="form-control border-secondary-subtle shadow-none" placeholder="Cari nama tugas...">
                             </div>
+
 
                         </div>
 
