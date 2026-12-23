@@ -179,8 +179,8 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
 
                             <!-- Kotak Pencarian Instan -->
                             <div class="input-group input-group-sm" style="max-width: 260px;">
-                                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                                <input type="text" id="cariTugas" class="form-control" placeholder="Cari nama tugas...">
+                                <span class="input-group-text bg-white border-secondary-subtle"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="cariTugas" class="form-control border-secondary-subtle shadow-none" placeholder="Cari nama tugas...">
                             </div>
 
                         </div>
