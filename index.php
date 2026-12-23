@@ -300,7 +300,7 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 
 </html>
