@@ -45,3 +45,16 @@ tombolFilter.forEach(btn => {
 });
 
 inputCari.addEventListener('input', saringTabel);
+
+// Mengisi data pop-up modal saat tombol Detail diklik
+const tombolDetail = document.querySelectorAll('.btn-detail');
+tombolDetail.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const judul = btn.getAttribute('data-judul');
+        const deskripsi = btn.getAttribute('data-deskripsi');
+
+        document.getElementById('modalJudulTugas').textContent = judul;
+        document.getElementById('modalIsiDeskripsi').textContent = 
+            deskripsi.trim() !== '' ? deskripsi : 'Tidak ada deskripsi tambahan untuk tugas ini.';
+    });
+});

@@ -4,28 +4,29 @@ date_default_timezone_set('Asia/Jakarta');
 // Variabel default untuk mode edit
 $edit_id = null;
 $edit_nama = '';
+$edit_deskripsi = '';
 $edit_kategori = 'Kuliah';
 $edit_deadline = '';
 
 // 1. PROSES TAMBAH ATAU UPDATE DATA (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama_tugas = trim($_POST['nama_tugas']);
+    $deskripsi = trim($_POST['deskripsi']);
     $kategori   = $_POST['kategori'];
-    // Jika deadline kosong, simpan sebagai NULL di database
     $deadline   = !empty($_POST['deadline']) ? $_POST['deadline'] : null;
 
     if ($nama_tugas !== '') {
         if (!empty($_POST['edit_id'])) {
             // Update data ke tabel daftar_tugas
             $id = (int)$_POST['edit_id'];
-            $stmt = mysqli_prepare($koneksi, "UPDATE daftar_tugas SET nama_tugas = ?, kategori = ?, deadline = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "sssi", $nama_tugas, $kategori, $deadline, $id);
+            $stmt = mysqli_prepare($koneksi, "UPDATE daftar_tugas SET nama_tugas = ?, deskripsi = ?, kategori = ?, deadline = ? WHERE id = ?");
+            mysqli_stmt_bind_param($stmt, "ssssi", $nama_tugas, $deskripsi, $kategori, $deadline, $id);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
         } else {
             // Tambah data baru ke tabel daftar_tugas
-            $stmt = mysqli_prepare($koneksi, "INSERT INTO daftar_tugas (nama_tugas, kategori, deadline, status) VALUES (?, ?, ?, 0)");
-            mysqli_stmt_bind_param($stmt, "sss", $nama_tugas, $kategori, $deadline);
+            $stmt = mysqli_prepare($koneksi, "INSERT INTO daftar_tugas (nama_tugas, deskripsi, kategori, deadline, status) VALUES (?, ?, ?, ?, 0)");
+            mysqli_stmt_bind_param($stmt, "ssss", $nama_tugas, $deskripsi, $kategori, $deadline);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
         }
@@ -51,6 +52,7 @@ if (isset($_GET['aksi']) && isset($_GET['id'])) {
         if ($row_edit = mysqli_fetch_assoc($result_edit)) {
             $edit_id       = $row_edit['id'];
             $edit_nama     = $row_edit['nama_tugas'];
+            $edit_deskripsi = $row_edit['deskripsi'] ?? '';
             $edit_kategori = $row_edit['kategori'];
             $edit_deadline = $row_edit['deadline'] ?? '';
         }
@@ -159,9 +161,14 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                             <?= $edit_id !== null ? 'Update' : 'Simpan' ?>
                                         </button>
                                         <?php if ($edit_id !== null): ?>
-                                            <a href="index.php" class="btn btn-secondary">Batal</a>
+                                            <a href="index.php" class="btn btn-secondary px-1">Batal</a>
                                         <?php endif; ?>
                                     </div>
+                                    <div class="col-12 mt-2">
+                                        <textarea name="deskripsi" class="form-control" rows="2"
+                                            placeholder="Tulis detail atau catatan tambahan tugas (opsional)..."><?= htmlspecialchars($edit_deskripsi) ?></textarea>
+                                    </div>
+
                                 </form>
                             </div>
                         </div>
@@ -248,6 +255,12 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
                                                         onclick="return confirm('Yakin ingin menghapus tugas ini?')">
                                                         Hapus
                                                     </a>
+                                                    <button type="button" class="btn btn-sm btn-outline-primary btn-detail"
+                                                        data-bs-toggle="modal" data-bs-target="#modalDeskripsi"
+                                                        data-judul="<?= htmlspecialchars($item['nama_tugas']) ?>"
+                                                        data-deskripsi="<?= htmlspecialchars($item['deskripsi'] ?? '') ?>">
+                                                        Detail
+                                                    </button>
                                                 </td>
                                             </tr>
                                         <?php endwhile; ?>
@@ -268,6 +281,25 @@ $query_tugas = mysqli_query($koneksi, "SELECT * FROM daftar_tugas ORDER BY id DE
         </div>
     </div>
 
+    <!-- POP-UP MODAL DESKRIPSI TUGAS -->
+    <div class="modal fade" id="modalDeskripsi" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header bg-primary-subtle text-primary-emphasis">
+                    <h5 class="modal-title fw-bold" id="modalJudulTugas">Detail Tugas</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalIsiDeskripsi" class="mb-0 text-dark" style="white-space: pre-line;"></p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 
